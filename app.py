@@ -3,55 +3,63 @@
 %%writefile app.py
 import streamlit as st
 
-st.title(" Welcome To Summarecon Dahlia 🏡🌸")
-st.title("Home Energy Usage")
+st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡")
 
-jumlah_AC = st.number_input("Home HVAC (Jumlah AC):", 0, 10, 3)
-durasi = st.slider("Lama Durasi AC menyala (jam/hari):", 0, 24, 8)
+st.title("🏡 Summarecon Dahlia Smart Home")
+st.subheader("Dashboard pemantauan energi dan air rumah tangga")
 
-jumlah_lampu = st.number_input("Lightning systems (Jumlah Lampu):", 0, 30, 10)
-durasi_1 = st.slider("Lama Durasi Lampu menyala (jam/hari):", 0, 24, 8)
-daya_lain = st.number_input("Others (Total daya lain dalam watt):", 0, 2000, 400)
+# Menggunakan Tab agar tampilan lebih ringkas dan tidak memanjang ke bawah
+tab_listrik, tab_air = st.tabs(["⚡ Energi Listrik", "💧 Konsumsi Air"])
 
-if st.button("Estimate total!"):
-    kwh_ac = (jumlah_AC * 150 * durasi) * 30 / 1000
-    kwh_lampu = (jumlah_lampu * 15 * durasi_1) * 30 / 1000
-    others = (daya_lain * 4) * 30 / 1000
+with tab_listrik:
+    st.subheader("Estimasi Penggunaan Listrik")
+    
+    # Membagi input menjadi 2 kolom agar lebih rapi
+    col1, col2 = st.columns(2)
+    with col1:
+        jumlah_ac = st.number_input("Jumlah AC", 0, 10)
+        durasi_ac = st.slider("Durasi AC", 0, 24)
+    with col2:
+        jumlah_lampu = st.number_input("Jumlah Lampu", 0, 30)
+        durasi_lampu = st.slider("Durasi Lampu", 0, 24)
+        
+    daya_lain = st.number_input("Daya Perangkat Lainnya (Watt)", 0, 2000)
 
-    kwh_bulan = kwh_ac + kwh_lampu + others
-    biaya = kwh_bulan * 1500
+    if st.button("Hitung Estimasi Listrik", use_container_width=True):
+        kwh_ac = (jumlah_ac * 150 * durasi_ac) * 30 / 1000
+        kwh_lampu = (jumlah_lampu * 15 * durasi_lampu) * 30 / 1000
+        kwh_lain = (daya_lain * 4) * 30 / 1000
 
-    st.metric("Estimasi biaya sebulan", f"Rp {biaya:,.0f}")
+        total_kwh = kwh_ac + kwh_lampu + kwh_lain
+        biaya = total_kwh * 1500
 
+        st.metric("Estimasi Biaya Sebulan", f"Rp {biaya:,.0f}", f"{total_kwh:.1f} kWh")
 
-    data_grafik = {
-        "AC (HVAC)": kwh_ac,
-        "lampu": kwh_lampu,
-        "Alat_lainnya": others
-    }
-    st.bar_chart(data_grafik)
+        st.bar_chart({
+            "AC (HVAC)": kwh_ac,
+            "Lampu": kwh_lampu,
+            "Lainnya": kwh_lain
+        })
 
-    if biaya > 1000000:
-        st.warning("Awas Tagihan Bengkak")
-    else:
-        st.success("Tagihan Anda Ramah Lingkungan")
+        if biaya > 1000000:
+            st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")
+        else:
+            st.success("✅ Penggunaan listrik tergolong ramah lingkungan.")
 
-st.divider()
+with tab_air:
+    st.subheader("Pemantauan Konsumsi Air")
+    
+    col_air1, col_air2 = st.columns(2)
+    with col_air1:
+        total_penghuni = st.number_input("Jumlah Penghuni", min_value=1, value=3)
+    with col_air2:
+        water_flow = st.slider("Pemakaian Air Harian (Liter)", 1, 1000, 150)
 
-st.title("Water Consumption")
+    if st.button("Cek Konsumsi Air", use_container_width=True):
+        air_per_orang = water_flow / total_penghuni
+        st.metric("Rata-rata Pemakaian per Orang", f"{air_per_orang:.0f} Liter/hari")
 
-total_penghuni = st.number_input("Jumlah_Penghuni:", min_value=1, value=3)
-waterFlow = st.slider("Jumlah Pemakaian Air harian (Liter)", 1, 1000, 150)
-
-if st.button("Cek Sekarang"):
-    air_per_orang = waterFlow / total_penghuni
-    st.metric("Usage Total:", f"{air_per_orang:.0f} Liter/hari")
-
-    if air_per_orang > 150:
-        st.warning("Kurangi penggunaan air sekarang, matikan kran")
-    else:
-        st.success("Penggunaan Nya Sangat Ramah Lingkungan")
-
-  !pip install -q streamlit pycloudflared
-  !streamlit run app.py &>/content/logs.txt &
-  !python -c "import time; from pycloudflared import try_cloudflare; print(try_cloudflare(port=8501)); time.sleep(3600)"
+        if air_per_orang > 150:
+            st.warning("⚠️ Penggunaan air berlebih. Segera matikan keran jika tidak dipakai.")
+        else:
+            st.success("✅ Penggunaan air sangat hemat dan ramah lingkungan.")

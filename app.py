@@ -60,3 +60,58 @@ with tab_air:
             st.warning("⚠️ Penggunaan air berlebih. Segera matikan keran jika tidak dipakai.")
         else:
             st.success("✅ Penggunaan air sangat hemat dan ramah lingkungan.")
+
+with predictive_maintainance:
+    st.subheader("Performance Monitor")
+
+    col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4 = st.columns(4)
+    with col_AC1:
+        st.caption("HVAC Performance"):
+
+        suhu_ruangan = 24.4
+        tekanan_freon = 145.2
+
+        st.metric("Suhu Ruangan", value=f"{suhu_ruangan}", delta="+27.0 C (Panas)")
+        st.metric("Tekanan Freon", value=f"{tekanan_freon}", delta="-120 PSI (Menurun)")
+
+        if suhu_ruangan >= 26 or tekanan_freon < 120:
+            st.warning("Status: Hati-hati performa AC sedang ada yang tidak enak, segera recheck sekarang serta lakukanlah penanganan preventif sebelum H-5.”)
+        else:
+            st.success("Status: Performa AC sedang sangat baik hari ini.")
+
+     with col_Lampu2:
+         st.caption("Lighting Status"):
+
+         kesehatan_lampu = 85 
+         status = 1
+         
+         if status == 0:
+             st.success("My Home Light Is Power Off")
+
+         else:
+             st.metric("Kesehatan Lampu", value=f"{kesehatan_lampu}, delta="55 % (Degradasi)")
+
+             if kesehatan_lampu <= 50:
+                 st.warning("Lampu mengalami degradasi, segera ganti unit baru sebelum lampu mengalami kerusakan parah.")
+             else:
+                 st.success("Kondisi lampu sangat sehat & menyala optimal.")
+
+        with col_PamAir3:
+            st.caption("Water Irigation Monitor"):
+
+            performa_mesin = 90 
+            waterflow = 78
+
+            st.metric("Performa PAM Air", value=f"{performa_mesin}%")
+            st.metric("Aliran Air", value=f"{waterflow} L/min")
+            
+            if performa_mesin <= 50 or waterflow <= 40:
+                st.warning("Sistem irigasi pengairan sedang terganggu, Ayo segera jadwalkan teknisi serta cek unit sebelum kerusakan semakin parah!")
+            else:
+                st.success("Performa irigasi sangat baik & tetap berjalan biasanya.")
+                           
+            with col_WaterPurify4:
+                st.caption("Water Quality Monitor")
+
+            
+        

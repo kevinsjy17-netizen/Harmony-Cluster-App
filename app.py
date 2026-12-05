@@ -3,7 +3,7 @@ import streamlit as st
 st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡")
 
 st.title("🏡 Summarecon The Flamingo Springs Smart Home")
-st.subheader("Dashboard pemantauan energi dan air rumah tangga")
+st.subheader("Home Energy & Water Usage Dashboard")
 
 # Menggunakan Tab agar tampilan lebih ringkas dan tidak memanjang ke bawah
 tab_listrik, tab_air = st.tabs(["⚡ Energi Listrik", "💧 Konsumsi Air"])

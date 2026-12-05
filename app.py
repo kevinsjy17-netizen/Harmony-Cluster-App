@@ -2,7 +2,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡")
 
-st.title("🏡 Summarecon Dahlia Smart Home")
+st.title("🏡 Summarecon The Flamingo Springs Smart Home")
 st.subheader("Dashboard pemantauan energi dan air rumah tangga")
 
 # Menggunakan Tab agar tampilan lebih ringkas dan tidak memanjang ke bawah

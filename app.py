@@ -1,5 +1,3 @@
-!pip install -q streamlit 
-
 %%writefile app.py
 import streamlit as st
 

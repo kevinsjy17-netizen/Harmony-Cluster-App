@@ -65,13 +65,19 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-st.subheader("Preventive Maintainance")
+st.subheader("Preventive Maintenance Monitor")
 
-col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4 = st.columns(4)
+# Memperluas grid menjadi 5 kolom agar mencakup manajemen filter
+(
+    col_AC1,
+    col_Lampu2,
+    col_PamAir3,
+    col_WaterPurify4,
+    col_Filter5,
+) = st.columns(5)
 
 with col_AC1:
   st.caption("HVAC Performance 🌬❄")
-
   suhu_ruangan = 24.4
   tekanan_freon = 145.2
 
@@ -79,56 +85,43 @@ with col_AC1:
   st.metric("Tekanan Freon", value=f"{tekanan_freon} PSI", delta="-120 PSI")
 
   if suhu_ruangan >= 26 or tekanan_freon < 120:
-    st.warning(
-        "Status: Hati-hati performa AC sedang ada yang tidak enak, segera"
-        " recheck sekarang serta lakukanlah penanganan preventif sebelum H-5."
-    )
+    st.warning("Status: HVAC perlu pemeriksaan preventif sebelum H-5.")
   else:
-    st.success("Status: Performa AC sedang sangat baik hari ini.")
+    st.success("Status: HVAC sangat baik.")
 
 with col_Lampu2:
   st.caption("Lighting Status 💡")
-
   kesehatan_lampu = 85
   status = 1
 
   if status == 0:
-    st.success("My Home Light Is Power Off")
+    st.success("Lampu Padam")
   else:
     st.metric(
         "Kesehatan Lampu",
         value=f"{kesehatan_lampu}%",
         delta="-15% (Degradasi)",
     )
-
     if kesehatan_lampu <= 50:
-      st.warning(
-          "Lampu mengalami degradasi, segera ganti unit baru sebelum lampu"
-          " mengalami kerusakan parah."
-      )
+      st.warning("Lampu mengalami degradasi, segera ganti.")
     else:
-      st.success("Kondisi lampu sangat sehat & menyala optimal.")
+      st.success("Lampu menyala optimal.")
 
 with col_PamAir3:
-  st.caption("Water Irigation Monitor 🌊")
-
+  st.caption("Water Irrigation 🌊")
   performa_mesin = 90
   waterflow = 78
 
-  st.metric("Performa PAM Air", value=f"{performa_mesin}%")
+  st.metric("Performa PAM", value=f"{performa_mesin}%")
   st.metric("Aliran Air", value=f"{waterflow} L/min")
 
   if performa_mesin <= 50 or waterflow <= 40:
-    st.warning(
-        "Sistem irigasi pengairan sedang terganggu, Ayo segera jadwalkan"
-        " teknisi serta cek unit sebelum kerusakan semakin parah!"
-    )
+    st.warning("Sistem irigasi terganggu, jadwalkan teknisi!")
   else:
-    st.success("Performa irigasi sangat baik & tetap berjalan biasanya.")
+    st.success("Irigasi berjalan normal.")
 
 with col_WaterPurify4:
-  st.caption("Water Quality Monitor 💧")
-
+  st.caption("Water Quality 💧")
   odor = "Normal"
   taste = "Fresh"
   kekeruhan = 4
@@ -139,7 +132,7 @@ with col_WaterPurify4:
   st.metric("Kejernihan", value=f"{kekeruhan} NTU")
   st.metric("Kadar O2", value=f"{kadar_o2}%")
   st.metric("Sanitasi", value=taste)
-  st.metric("Tingkat Keasaman", value=indikator_ph)
+  st.metric("pH Air", value=indikator_ph)
   st.metric("Bio Indikator", value=indikator_organisme)
 
   if (
@@ -149,40 +142,62 @@ with col_WaterPurify4:
       and indikator_organisme == "Negatif"
       and taste == "Fresh"
   ):
-    st.success("Kualitas air Grade A sangat layak untuk dikonsumsi.")
+    st.success("Air Grade A Layak Konsumsi.")
   else:
-    st.warning(
-        "Awas: Kualitas air mulai menurun, segera ganti filter unit baru &"
-        " jadwalkan perbaikan."
-    )
+    st.warning("Kualitas air menurun, alihkan filtrasi.")
 
-# --- TAMBAHAN BAGIAN CHART (BATANG & PIE) ---
+# --- KOLOM BARU KELIMA: KESEHATAN MEMBRAN FILTER ---
+with col_Filter5:
+  st.caption("Membrane Health 🛠️")
+  kapasitas_filter = 72  # Persisaan umur pakai filter (%)
+  tekanan_membran = 2.4  # Bar
+
+  st.metric(
+      "Umur Filter", value=f"{kapasitas_filter}%", delta="-28% (Pemakaian)"
+  )
+  st.metric("Tekanan Membran", value=f"{tekanan_membran} Bar")
+
+  if kapasitas_filter <= 30 or tekanan_membran > 3.5:
+    st.warning(
+        "Peringatan: Membran RO kotor/tersumbat, jadwalkan *backwash* atau"
+        " ganti cartridge!"
+    )
+  else:
+    st.success("Kondisi membran & filter optimal.")
+
+# --- BAGIAN ANALISIS VISUAL ---
 st.markdown("---")
-st.subheader("📊 Analisis Visual & Statistik Sistem Daur Ulang Air")
+st.subheader("📊 Analisis Visual & Statistik Sistem PropTech")
 
 col_chart1, col_chart2 = st.columns(2)
 
 with col_chart1:
-  st.write("**Chart Batang: Perbandingan Parameter Kualitas Air**")
+  st.write("**Chart Batang: Parameter Kualitas Air**")
   df_batang = pd.DataFrame({
-      "Parameter": ["Kekeruhan (NTU)", "Kadar O2 (%)", "pH Air", "Target pH Max"],
+      "Parameter": ["Kekeruhan", "Kadar O2", "pH Air", "Target Max"],
       "Nilai": [kekeruhan, kadar_o2, indikator_ph, 8.5],
   }).set_index("Parameter")
   st.bar_chart(df_batang)
 
 with col_chart2:
-  st.write("**Chart Pie: Proporsi Status Kesehatan Sistem**")
+  st.write("**Chart Pie: Status Kesehatan Sub-Sistem**")
   df_pie = pd.DataFrame({
-      "Komponen": ["HVAC AC", "Lighting", "PAM Air", "Water Purification"],
+      "Komponen": [
+          "HVAC",
+          "Lighting",
+          "PAM Air",
+          "Water Purify",
+          "Membran Filter",
+      ],
       "Skor Kesehatan": [
           round(suhu_ruangan * 3, 1),
           kesehatan_lampu,
           performa_mesin,
           kadar_o2,
+          kapasitas_filter,
       ],
   })
 
-  # Membuat Pie Chart menggunakan Altair (Bawaan Streamlit, anti-error)
   pie_chart = (
       alt.Chart(df_pie)
       .mark_arc(innerRadius=50)

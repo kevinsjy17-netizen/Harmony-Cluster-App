@@ -35,22 +35,22 @@ with tab_listrik:
         st.session_state.total_kwh = kwh_ac + kwh_lampu + kwh_lain
         st.session_state.biaya = st.session_state.total_kwh * 1500
 
+        st.bar_chart({
+            "AC (HVAC)": kwh_ac,
+            "Lampu": kwh_lampu,
+            "Lainnya": kwh_lain,
+        })
+
+        if st.session_state.biaya > 1000000:
+          st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")
+        else:
+          st.success("✅ Penggunaan listrik tergolong ramah lingkungan.")
+        
     st.metric(
         "Estimasi Biaya Sebulan", 
         f"Rp {st.session_state.biaya:,.0f}", 
         f"{st.session_state.total_kwh:.1f} kWh"
     )
-
-    st.bar_chart({
-        "AC (HVAC)": kwh_ac,
-        "Lampu": kwh_lampu,
-        "Lainnya": kwh_lain,
-    })
-
-    if st.session_state.biaya > 1000000:
-      st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")
-    else:
-      st.success("✅ Penggunaan listrik tergolong ramah lingkungan.")
 
 with tab_air:
     st.subheader("Pemantauan Konsumsi Air")

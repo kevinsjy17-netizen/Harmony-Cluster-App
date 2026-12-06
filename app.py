@@ -141,7 +141,7 @@ import streamlit as st
     indikator_organisme = "Negatif"
 
     st.metric("Kejernihan", value=f"{kekeruhan} NTU")
-    st.metric("Kadar O2", value=f"{kadar_o2}%")
+    st.metric("Kadar o2", value=f"{kadar_o2}%")
     st.metric("Sanitasi", value=taste)
     st.metric("Tingkat Keasaman", value=indikator_ph)
     st.metric("Bio Indikator", value=indikator_organisme)

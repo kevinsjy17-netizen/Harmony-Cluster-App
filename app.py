@@ -1,4 +1,5 @@
 import streamlit as st
+import logic
 
 st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡")
 
@@ -64,6 +65,7 @@ with tab_air:
 import altair as alt
 import pandas as pd
 import streamlit as st
+import logic
 
 st.subheader("Preventive Maintenance Monitor")
 

@@ -44,7 +44,7 @@ with tab_listrik:
     st.bar_chart({
         "AC (HVAC)": kwh_ac,
         "Lampu": kwh_lampu,
-        "Lainnya": kwh_lain
+        "Lainnya": kwh_lain,
     })
 
     if st.session_state.biaya > 1000000:

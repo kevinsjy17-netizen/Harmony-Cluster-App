@@ -11,7 +11,11 @@ tab_listrik, tab_air = st.tabs(["⚡ Energi Listrik", "💧 Konsumsi Air"])
 
 with tab_listrik:
     st.subheader("Estimasi Penggunaan Listrik")
-    
+    if "total_kwh" not in st.session_state:
+      st.session_state.total_kwh = 0.0
+    if "biaya" not in st.session_state:
+      st.session_state.biaya = 0.0
+        
     # Membagi input menjadi 2 kolom agar lebih rapi
     col1, col2 = st.columns(2)
     with col1:
@@ -28,10 +32,10 @@ with tab_listrik:
         kwh_lampu = (jumlah_lampu * 15 * durasi_lampu) * 30 / 1000
         kwh_lain = (daya_lain * 4) * 30 / 1000
 
-        total_kwh = kwh_ac + kwh_lampu + kwh_lain
-        biaya = total_kwh * 1500
+        st.session_state.total_kwh = kwh_ac + kwh_lampu + kwh_lain
+        st.session_state.biaya = total_kwh * 1500
 
-        st.metric("Estimasi Biaya Sebulan", f"Rp {biaya:,.0f}", f"{total_kwh:.1f} kWh")
+    st.metric("Estimasi Biaya Sebulan", f"Rp {biaya:,.0f}", f"{total_kwh:.1f} kWh")
 
         st.bar_chart({
             "AC (HVAC)": kwh_ac,

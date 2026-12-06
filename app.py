@@ -125,7 +125,7 @@ with col_WaterPurify4:
   odor = "Normal"
   taste = "Fresh"
   kekeruhan = 4
-  kadar_o2 = 87
+  kadar_o2 = 30
   indikator_ph = 7
   indikator_organisme = "Negatif"
 

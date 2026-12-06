@@ -78,7 +78,7 @@ st.subheader("Preventive Maintenance Monitor")
 
 with col_AC1:
   st.caption("HVAC Performance 🌬❄")
-  suhu_ruangan = 24.4
+  suhu_ruangan = 38
   tekanan_freon = 145.2
 
   st.metric("Suhu Ruangan", value=f"{suhu_ruangan} C", delta="+2.0 C (Normal)")

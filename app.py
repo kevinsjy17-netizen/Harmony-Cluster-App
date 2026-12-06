@@ -64,8 +64,7 @@ with tab_air:
 import pandas as pd
 import streamlit as st
 
-with predictive_maintainance:
-  st.subheader("Performance Monitor")
+  st.subheader("Preventive Maintainance")
 
   col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4 = st.columns(4)
 

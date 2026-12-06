@@ -66,7 +66,7 @@ with predictive_maintainance:
 
     col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4 = st.columns(4)
     with col_AC1:
-        st.caption("HVAC Performance"):
+        st.caption("HVAC Performance🌬❄"):
 
         suhu_ruangan = 24.4
         tekanan_freon = 145.2
@@ -80,7 +80,7 @@ with predictive_maintainance:
             st.success("Status: Performa AC sedang sangat baik hari ini.")
 
      with col_Lampu2:
-         st.caption("Lighting Status"):
+         st.caption("Lighting Status💡"):
 
          kesehatan_lampu = 85 
          status = 1
@@ -97,7 +97,7 @@ with predictive_maintainance:
                  st.success("Kondisi lampu sangat sehat & menyala optimal.")
 
         with col_PamAir3:
-            st.caption("Water Irigation Monitor"):
+            st.caption("Water Irigation Monitor🌊"):
 
             performa_mesin = 90 
             waterflow = 78
@@ -110,8 +110,19 @@ with predictive_maintainance:
             else:
                 st.success("Performa irigasi sangat baik & tetap berjalan biasanya.")
                            
-            with col_WaterPurify4:
-                st.caption("Water Quality Monitor")
+        with col_WaterPurify4:
+            st.caption("Water Quality Monitor💧")
 
-            
+            Odor = "Normal"
+            Taste = "Fresh"
+            Kekeruhan = 25
+            Kadar_O2 = 87
+            Indikator_ph = 7
+            Indikator_organisme = "Negatif"
+
+            st.metric("Kejernihan", value=f"{Kekeruhan} NTU")
+            st.metric("Kadar O2", value=f"{Kadar_O2}%")
+            st.metric("Sanitasi", value=Taste) 
+            st.metric("Tingkat Keasaman", value=Indikator_ph)
+            st.metric("Bio Indikator", value=Indikator_organisme)
         

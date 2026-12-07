@@ -104,7 +104,7 @@ with col_AC1:
 with col_Lampu2:
   st.caption("Lighting Status 💡")
   kesehatan_lampu = 88
-  status = 0
+  status = 1
 
   if status == 0:
     st.success("Lampu Padam")

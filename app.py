@@ -90,11 +90,13 @@ with col_AC1:
   st.caption("HVAC Performance 🌬❄")
   suhu_ruangan = 24.3
   tekanan_freon = 145.3
+  perf_index = 90.5
 
+  st.metric("HVAC Performance", value=f"{perf_index}%", delta="+1.5%")
   st.metric("Suhu Ruangan", value=f"{suhu_ruangan} C", delta="+2.0 C (Normal)")
   st.metric("Tekanan Freon", value=f"{tekanan_freon} PSI", delta="-120 PSI")
 
-  if suhu_ruangan >= 26 or tekanan_freon < 120:
+  if suhu_ruangan >= 26 or tekanan_freon < 120 or perf_index <= 50:
     st.warning("Status: HVAC perlu pemeriksaan preventif sebelum H-5.")
   else:
     st.success("Status: HVAC sangat baik.")

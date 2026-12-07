@@ -88,9 +88,9 @@ st.subheader("Preventive Maintenance Monitor")
 
 with col_AC1:
   st.caption("HVAC Performance 🌬❄")
-  suhu_ruangan = 50.3
-  tekanan_freon = 90
-  perf_index = 40.1
+  suhu_ruangan = 23.7
+  tekanan_freon = 145.7
+  perf_index = 97.1
 
   st.metric("HVAC Performance", value=f"{perf_index}%", delta="+1.5%")
   st.metric("Suhu Ruangan", value=f"{suhu_ruangan} C", delta="+2.0 C (Normal)")
@@ -103,8 +103,8 @@ with col_AC1:
 
 with col_Lampu2:
   st.caption("Lighting Status 💡")
-  kesehatan_lampu = 4
-  status = 1
+  kesehatan_lampu = 88
+  status = 0
 
   if status == 0:
     st.success("Lampu Padam")
@@ -136,9 +136,9 @@ with col_WaterPurify4:
   st.caption("Water Quality 💧")
   odor = "Normal"
   taste = "Fresh"
-  kekeruhan = 40
+  kekeruhan = 4
   kadar_o2 = 87
-  indikator_ph = 5
+  indikator_ph = 7
   indikator_organisme = "Negatif"
 
   st.metric("Kejernihan", value=f"{kekeruhan} NTU")

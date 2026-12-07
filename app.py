@@ -161,7 +161,7 @@ with col_WaterPurify4:
 # --- KOLOM BARU KELIMA: KESEHATAN MEMBRAN FILTER ---
 with col_Filter5:
   st.caption("Membrane Health 🛠️")
-  kapasitas_filter = 72  # Persisaan umur pakai filter (%)
+  kapasitas_filter = 97  # Persisaan umur pakai filter (%)
   tekanan_membran = 2.4  # Bar
 
   st.metric(

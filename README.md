@@ -7,12 +7,21 @@
 ## Dengan adanya command center ini maka pengelola hingga penghuni cluster rumah dapat menghitung efisiensi biaya ultilitas dengan lebih mudah, budaya ramah lingkungan, memantau status kesehatan perangkat secara real time hingga mencatat data setiap unit secara real time.
 
 # Fitur Unggulan
-A. Home Energy & Water Usage.
-B. Predictive Maintainance & performance monitor.
-C. Usage Analytics & data json logs.
+# A. Home Energy & Water Usage Cost Estimation.
+# B. Predictive Maintainance & Performance Monitor.
+# C. Usage Analytics & data json logs.
+
+# Struktur
+# app.py antarnmuka aplikasi
+# logic.py backend engine
+# cluster_data_json database lokal yang menyimpan data ultilitas
+# requirements.txt pustaka python untuk deploy streamlit, pandas, altair.
+# README.md dokumentasi proyek
 
 # Cara kerja
-Panggil modul streamlit di aplikasi python pip -q / install streamlit
+# Pastikan aplikasi python sudah terinstall.
+# Panggil seluruh dependensi yang diperlukan: ''' bash
+pip install -r requirements.txt
 
 # Log AI
 
@@ -30,3 +39,15 @@ Panggil modul streamlit di aplikasi python pip -q / install streamlit
 # Penyempurnaan fitur, sentuhan akhir hingga debugging code dengan menggunakan Gemini AI hingga pengujian aplikasi agar dapat berfungsi dengan maksimal. Disaat yang bersamaan pembuatan file logic.py sebagai backend engine agar saat aplikasi digunakan kinerja nya biar bagus serta penyempurnaan requirements.txt agar bisa diekspor ke streamlit lebih lancar.
 # 7-12-26
 # Pembuatan laporan log AI dalam readme.md.
+
+## Perancangan 
+Bantuan AI: Membantu merancang pemisahan kode antara tampilan dengan logika pemrosesan serta menyusun struktur data awal untuk 10 unit hunian.
+kontribusi mandiri: menyesuaikan parameter sensor dan atribut hunian (suhu ruangan, kekeruhan, penamaan cluster) agar sesuai dengan studi kasus The Flamingo Springs Smart Home
+
+## State Management
+Bantuan AI: Memberikan solusi penggunaan st.session_state mencegah log data tereset saat halaman sedang disegarkan.
+kontribusi mandiri: Mengintegrasikan mekanisme penyimpanan ke dalam kalkulasi listrik-air.
+
+## Persiapan
+Bantuan: Membantu memverifikasi struktur direktori root respiratory github serta penulisan requirements.txt hingga konfigurasi main file path saat deploy.
+Kontribusi: Melakukan commit push langsung ke respiratory hingga usability testing aplikasi secara langsung di streamlit.

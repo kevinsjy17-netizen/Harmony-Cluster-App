@@ -136,9 +136,9 @@ with col_WaterPurify4:
   st.caption("Water Quality 💧")
   odor = "Normal"
   taste = "Fresh"
-  kekeruhan = 4
+  kekeruhan = 40
   kadar_o2 = 87
-  indikator_ph = 7
+  indikator_ph = 5
   indikator_organisme = "Negatif"
 
   st.metric("Kejernihan", value=f"{kekeruhan} NTU")

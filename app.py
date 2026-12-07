@@ -88,8 +88,8 @@ st.subheader("Preventive Maintenance Monitor")
 
 with col_AC1:
   st.caption("HVAC Performance 🌬❄")
-  suhu_ruangan = 24.3
-  tekanan_freon = 145.3
+  suhu_ruangan = 38.3
+  tekanan_freon = 90
   perf_index = 90.5
 
   st.metric("HVAC Performance", value=f"{perf_index}%", delta="+1.5%")

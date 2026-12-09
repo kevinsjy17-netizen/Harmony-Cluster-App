@@ -88,9 +88,9 @@ st.subheader("Preventive Maintenance Monitor")
 
 with col_AC1:
   st.caption("HVAC Performance 🌬❄")
-  suhu_ruangan = 22.7
-  tekanan_freon = 145.7
-  perf_index = 97.1
+  suhu_ruangan = st.slider("Suhu Ruangan C", min_value=0, max_value=38, value=22.7")
+  tekanan_freon = st.slider("Tekanan Freon bpsi", min_value=0, max_value=450, value=227.7")
+  perf_index = st.slider("HVAC Performance", min_value=0, max_value=100, value=97")
 
   st.metric("HVAC Performance", value=f"{perf_index}%", delta="+1.5%")
   st.metric("Suhu Ruangan", value=f"{suhu_ruangan} C", delta="+2.0 C (Normal)")
@@ -103,7 +103,7 @@ with col_AC1:
 
 with col_Lampu2:
   st.caption("Lighting Status 💡")
-  kesehatan_lampu = 88
+  kesehatan_lampu = st.slider("Kesehatan Lampu lum", min_value=0, max_value=100, value=88")
   status = 1
 
   if status == 0:
@@ -121,8 +121,8 @@ with col_Lampu2:
 
 with col_PamAir3:
   st.caption("Water Irrigation 🌊")
-  performa_mesin = 90
-  waterflow = 78
+  performa_mesin = st.slider("Putaran PAM/RPM", min_value=0, max_value=100, value=90")
+  waterflow = st.slider("Laju Aliran AIr/LPM", min_value=0, max_value=100, value=78")
 
   st.metric("Performa PAM", value=f"{performa_mesin}%")
   st.metric("Aliran Air", value=f"{waterflow} L/min")
@@ -137,9 +137,9 @@ with col_WaterPurify4:
   odor = "Normal"
   taste = "Fresh"
   indikator_organisme = "Negatif"
-  kekeruhan = 4
-  kadar_o2 = 87
-  indikator_ph = 7
+  kekeruhan = st.slider("Simulasi Kekeruhan", min_value=0, max_value=45, value=4")
+  kadar_o2 = st.slider("Tes O2", min_value=0, max_value=100, value=87")
+  indikator_ph = st.slider("Simulasi ph air", min_value=0.0, max_value=14.0, value=7")
   
 
   st.metric("Kejernihan", value=f"{kekeruhan} NTU")

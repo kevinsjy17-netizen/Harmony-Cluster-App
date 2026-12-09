@@ -121,12 +121,14 @@ def save_data(data):
     json.dump(data, f, indent=4)
 
 
-def hitung_predctive_maintenance(suhu_ac, kekeruhan_air, listrik_kwh):
+def hitung_predictive_maintenance(suhu_ac, kekeruhan_air, listrik_kwh):
   """Logika utama: analisis skor & rekomendasi perawatan preventif."""
   pesan = []
   status_kesehatan = "Optimal"
 
-def hitung_predctive_maintenance(suhu_ac, kekeruhan_air, listrik_kwh):
+def hitung_predctive_maintenance(
+    suhu_ac, kekeruhan_air, listrik_kwh, tekanan_freon=227.7
+):
   """Logika utama: analisis skor & rekomendasi perawatan preventif."""
   pesan = []
   status_kesehatan = "Optimal"
@@ -147,6 +149,12 @@ def hitung_predctive_maintenance(suhu_ac, kekeruhan_air, listrik_kwh):
     )
     if status_kesehatan != "Danger":
       status_kesehatan = "Warning"
+  if tekanan_freon < 120:
+    pesan.append(
+        "HVAC: Tekanan freon rendah (< 120 PSI), cek potensi kebocoran."
+    )
+    if status_kesehatan != "Danger":
+      status_kesehatan = "Warning"
 
   if not pesan:
     pesan.append(
@@ -154,7 +162,6 @@ def hitung_predctive_maintenance(suhu_ac, kekeruhan_air, listrik_kwh):
     )
 
   return status_kesehatan, pesan
-
 
 def filter_data_unit(data, keyword):
   """Pencarian/filter data (case-insensitive) sesuai standar CRUD."""

@@ -129,7 +129,7 @@ with col_AC1:
   st.metric("Suhu Ruangan", value=f"{suhu_ruangan} C", delta="+2.0 C (Normal)")
   st.metric("Tekanan Freon", value=f"{tekanan_freon} PSI", delta="-120 PSI")
 
-  if suhu_ruangan >= 26 or tekanan_freon < 120 or perf_index <= 50:
+  if suhu_ruangan >= 28 or tekanan_freon < 120 or perf_index <= 50:
     st.warning("Status: HVAC perlu pemeriksaan preventif sebelum H-5.")
   else:
     st.success("Status: HVAC sangat baik.")
@@ -221,7 +221,7 @@ with col_chart1:
   st.write("**Chart Batang: Parameter Kualitas Air&ventilasi**")
   df_batang = pd.DataFrame({
       "Parameter": ["Kekeruhan", "Kadar O2", "pH Air", "Target Max", "Suhu Ruangan"],
-      "Nilai": [kekeruhan, kadar_o2, indikator_ph, suhu_ruangan],
+      "Nilai": [kekeruhan, kadar_o2, indikator_ph, 8.5, suhu_ruangan],
   }).set_index("Parameter")
   st.bar_chart(df_batang, horizontal=True, height=320)
 

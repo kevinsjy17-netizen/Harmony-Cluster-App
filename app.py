@@ -23,7 +23,7 @@ with tab_listrik:
       kwh_ac = st.number_input(
           "kWh AC (HVAC)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0
       )
-      durasi = st.number_input(
+      durasi_AC = st.number_input(
           "Durasi AC", min_value=0.0, max_value=24.0, value=1.0
       )
       jumlah_lampu = st.number_input(
@@ -34,7 +34,7 @@ with tab_listrik:
       kwh_lampu = st.number_input(
           "kWh Lampu", min_value=0.0, max_value=1000.0, value=60.0, step=5.0
       )
-      durasi = st.number_input(
+      durasi_lampu = st.number_input(
           "Durasi Lampu", min_value=0.0, max_value=24.0, value=1.0,
       )
       jumlah = st.number_input(
@@ -63,6 +63,11 @@ with tab_listrik:
           "AC (HVAC)": kwh_ac,
           "Lampu": kwh_lampu,
           "Lainnya": kwh_lain,
+      })
+        
+      st.line_chart({
+          "AC (HVAC)": durasi,
+          "Lampu": durasi,
       })
 
     if st.session_state.biaya > 1000000:

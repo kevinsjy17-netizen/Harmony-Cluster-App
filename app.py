@@ -65,7 +65,7 @@ with tab_listrik:
           "Lainnya": kwh_lain,
       })
         
-      st.line_chart({
+      st.pie_chart({
           "AC (HVAC)": durasi,
           "Lampu": durasi,
       })

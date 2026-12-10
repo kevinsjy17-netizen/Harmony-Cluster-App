@@ -19,18 +19,18 @@ with tab_listrik:
     # Membagi input menjadi 2 kolom agar lebih rapi
     col1, col2, col3 = st.columns(3)
 
-with col1:
-  kwh_ac = st.number_input(
-      "kWh AC (HVAC)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0
-  )
-with col2:
-  kwh_lampu = st.number_input(
-      "kWh Lampu", min_value=0.0, max_value=1000.0, value=60.0, step=5.0
-  )
-with col3:
-  kwh_lain = st.number_input(
-      "kWh Alat Lain", min_value=0.0, max_value=2000.0, value=80.0, step=10.0
-  )
+    with col1:
+      kwh_ac = st.number_input(
+          "kWh AC (HVAC)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0
+      )
+    with col2:
+      kwh_lampu = st.number_input(
+          "kWh Lampu", min_value=0.0, max_value=1000.0, value=60.0, step=5.0
+      )
+    with col3:
+      kwh_lain = st.number_input(
+          "kWh Alat Lain", min_value=0.0, max_value=2000.0, value=80.0, step=10.0
+      )
 
 if st.button("Hitung Estimasi Listrik", use_container_width=True):
   st.session_state.total_kwh = kwh_ac + kwh_lampu + kwh_lain

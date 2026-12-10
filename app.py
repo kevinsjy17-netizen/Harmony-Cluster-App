@@ -59,12 +59,14 @@ with tab_listrik:
       st.caption(f"Rata-rata pemakaian: {rata_rata_kwh:.1f} kWh")
         
         # Ditaruh tepat setelah st.session_state.biaya
+      st.caption("Beban Rata Rata")
       st.bar_chart({
           "AC (HVAC)": kwh_ac,
           "Lampu": kwh_lampu,
           "Lainnya": kwh_lain,
       })
         
+      st.caption("Durasi Pemakaian")  
       st.line_chart({
           "AC (HVAC)": durasi_AC,
           "Lampu": durasi_lampu,

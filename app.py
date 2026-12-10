@@ -26,7 +26,7 @@ with tab_listrik:
       durasi_AC = st.number_input(
           "Durasi AC", min_value=0.0, max_value=24.0, value=1.0
       )
-      jumlah_lampu = st.number_input(
+      jumlah_AC = st.number_input(
           "Jumlah AC", min_value=0.0, max_value=30.0, value=1.0,
       )
         
@@ -37,7 +37,7 @@ with tab_listrik:
       durasi_lampu = st.number_input(
           "Durasi Lampu", min_value=0.0, max_value=24.0, value=1.0,
       )
-      jumlah = st.number_input(
+      jumlah_lampu = st.number_input(
           "Jumlah Lampu", min_value=0.0, max_value=30.0, value=1.0,
       )
         

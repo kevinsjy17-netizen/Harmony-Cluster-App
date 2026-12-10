@@ -23,19 +23,41 @@ with tab_listrik:
       kwh_ac = st.number_input(
           "kWh AC (HVAC)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0
       )
+      durasi = st.number_input(
+          "Durasi AC", min_value=0.0, max_value=24, value=1,
+      )
+      jumlah_lampu = st.number_input(
+          "Jumlah AC", min_value=0.0, max_value=30, value=1,
+      )
+        
     with col2:
       kwh_lampu = st.number_input(
           "kWh Lampu", min_value=0.0, max_value=1000.0, value=60.0, step=5.0
       )
+      durasi = st.number_input(
+          "Durasi Lampu", min_value=0.0, max_value=24, value=2,
+      )
+      jumlah = st.number_input(
+          "Jumlah Lampu", min_value=0.0, max_value=30, value=1,
+      )
+        
     with col3:
       kwh_lain = st.number_input(
           "kWh Alat Lain", min_value=0.0, max_value=2000.0, value=80.0, step=10.0
       )
-
+      jumlah = st.number_input(
+          "Jumlah", min_value=0.0, max_value=50, value=1,
+      )
+        
     if st.button("Hitung Estimasi Listrik", use_container_width=True):
       st.session_state.total_kwh = kwh_ac + kwh_lampu + kwh_lain
       st.session_state.biaya = st.session_state.total_kwh * 1500
 
+      rata_rata_kwh = (
+          st.session_state.total_kwh / jumlah if jumlah > 0 else 0.0
+      )
+      st.caption(f"Rata-rata pemakaian: {rata_rata_kwh:.1f} kWh")
+        
         # Ditaruh tepat setelah st.session_state.biaya
       st.bar_chart({
           "AC (HVAC)": kwh_ac,

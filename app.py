@@ -62,18 +62,16 @@ with tab_listrik:
       st.caption("Beban Rata Rata⚡📊")
       st.bar_chart(
           {
-              "AC (HVAC)": kwh_ac,
-              "Lampu": kwh_lampu,
-              "Lainnya": kwh_lain,
-          },
-          horizontal=True,
-      )
+            "AC (HVAC)": kwh_ac,
+            "Lampu": kwh_lampu,
+            "Lainnya": kwh_lain,
+          })
         
       st.caption("Durasi Pemakaian⏲📈")  
       st.line_chart(
           {
-              "AC (HVAC)": durasi_AC,
-              "Lampu": durasi_lampu,
+            "AC (HVAC)": durasi_AC,
+            "Lampu": durasi_lampu,
           })
 
     if st.session_state.biaya > 1000000:

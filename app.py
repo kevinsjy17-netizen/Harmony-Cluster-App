@@ -21,7 +21,7 @@ with tab_listrik:
 
     with col1:
       kwh_ac = st.number_input(
-          "kWh AC (HVAC)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0
+          "kWh AC (HVAC ❄🌫)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0
       )
       durasi_AC = st.number_input(
           "Durasi AC", min_value=0.0, max_value=24.0, value=1.0
@@ -32,7 +32,7 @@ with tab_listrik:
         
     with col2:
       kwh_lampu = st.number_input(
-          "kWh Lampu", min_value=0.0, max_value=1000.0, value=60.0, step=5.0
+          "kWh Lampu 💡🔋", min_value=0.0, max_value=1000.0, value=60.0, step=5.0
       )
       durasi_lampu = st.number_input(
           "Durasi Lampu", min_value=0.0, max_value=24.0, value=1.0,
@@ -43,7 +43,7 @@ with tab_listrik:
         
     with col3:
       kwh_lain = st.number_input(
-          "kWh Alat Lain", min_value=0.0, max_value=2000.0, value=80.0, step=10.0
+          "kWh Alat Lain (Others)", min_value=0.0, max_value=2000.0, value=80.0, step=10.0
       )
       jumlah = st.number_input(
           "Jumlah", min_value=0.0, max_value=50.1, value=1.0,
@@ -59,14 +59,14 @@ with tab_listrik:
       st.caption(f"Rata-rata pemakaian: {rata_rata_kwh:.1f} kWh")
         
         # Ditaruh tepat setelah st.session_state.biaya
-      st.caption("Beban Rata Rata")
+      st.caption("Beban Rata Rata⚡📊")
       st.bar_chart({
           "AC (HVAC)": kwh_ac,
           "Lampu": kwh_lampu,
           "Lainnya": kwh_lain,
       })
         
-      st.caption("Durasi Pemakaian")  
+      st.caption("Durasi Pemakaian⏲📈")  
       st.line_chart({
           "AC (HVAC)": durasi_AC,
           "Lampu": durasi_lampu,

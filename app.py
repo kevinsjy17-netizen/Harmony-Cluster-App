@@ -220,8 +220,8 @@ col_chart1, col_chart2 = st.columns(2)
 with col_chart1:
   st.write("**Chart Batang: Parameter Kualitas Air&ventilasi**")
   df_batang = pd.DataFrame({
-      "Parameter": ["Kekeruhan", "Kadar O2", "pH Air", "Target Max, Suhu Ruangan"],
-      "Nilai": [kekeruhan, kadar_o2, indikator_ph, 8.5],
+      "Parameter": ["Kekeruhan", "Kadar O2", "pH Air", "Target Max", "Suhu Ruangan"],
+      "Nilai": [kekeruhan, kadar_o2, indikator_ph, suhu_ruangan, 8.5],
   }).set_index("Parameter")
   st.bar_chart(df_batang, horizontal=True, height=320)
 

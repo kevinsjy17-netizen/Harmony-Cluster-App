@@ -74,7 +74,7 @@ with tab_listrik:
           {
               "AC (HVAC)": durasi_AC,
               "Lampu": durasi_lampu,
-          }
+          },
           horizontal=True,
       )
 

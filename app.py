@@ -60,17 +60,23 @@ with tab_listrik:
         
         # Ditaruh tepat setelah st.session_state.biaya
       st.caption("Beban Rata Rata⚡📊")
-      st.bar_chart({
+      st.bar_chart(
+          {
           "AC (HVAC)": kwh_ac,
           "Lampu": kwh_lampu,
           "Lainnya": kwh_lain,
-      })
+          },
+          horizontal=True,
+      )
         
       st.caption("Durasi Pemakaian⏲📈")  
-      st.line_chart({
+      st.line_chart(
+          {
           "AC (HVAC)": durasi_AC,
           "Lampu": durasi_lampu,
-      })
+          }
+          horizontal=True,
+      )
 
     if st.session_state.biaya > 1000000:
         st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")
@@ -221,7 +227,7 @@ with col_chart1:
       "Parameter": ["Kekeruhan", "Kadar O2", "pH Air", "Target Max"],
       "Nilai": [kekeruhan, kadar_o2, indikator_ph, 8.5],
   }).set_index("Parameter")
-  st.bar_chart(df_batang)
+  st.bar_chart(df_batang, horizontal=True)
 
 with col_chart2:
   st.write("**Chart Pie: Status Kesehatan Sub-Sistem**")

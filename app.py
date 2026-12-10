@@ -27,7 +27,7 @@ with tab_listrik:
           "Durasi AC", min_value=0.0, max_value=24.0, value=1.0
       )
       jumlah_lampu = st.number_input(
-          "Jumlah AC", min_value=0.0, max_value=30, value=1,
+          "Jumlah AC", min_value=0.0, max_value=30.0, value=1.0,
       )
         
     with col2:
@@ -35,10 +35,10 @@ with tab_listrik:
           "kWh Lampu", min_value=0.0, max_value=1000.0, value=60.0, step=5.0
       )
       durasi = st.number_input(
-          "Durasi Lampu", min_value=0.0, max_value=24, value=2,
+          "Durasi Lampu", min_value=0.0, max_value=24.0, value=1.0,
       )
       jumlah = st.number_input(
-          "Jumlah Lampu", min_value=0.0, max_value=30, value=1,
+          "Jumlah Lampu", min_value=0.0, max_value=30.0, value=1.0,
       )
         
     with col3:
@@ -46,7 +46,7 @@ with tab_listrik:
           "kWh Alat Lain", min_value=0.0, max_value=2000.0, value=80.0, step=10.0
       )
       jumlah = st.number_input(
-          "Jumlah", min_value=0.0, max_value=50, value=1,
+          "Jumlah", min_value=0.0, max_value=50.1, value=1.0,
       )
         
     if st.button("Hitung Estimasi Listrik", use_container_width=True):

@@ -66,8 +66,8 @@ with tab_listrik:
       })
         
       st.line_chart({
-          "AC (HVAC)": durasi,
-          "Lampu": durasi,
+          "AC (HVAC)": durasi_AC,
+          "Lampu": durasi_lampu,
       })
 
     if st.session_state.biaya > 1000000:

@@ -74,9 +74,7 @@ with tab_listrik:
           {
               "AC (HVAC)": durasi_AC,
               "Lampu": durasi_lampu,
-          },
-          horizontal=True,
-      )
+          })
 
     if st.session_state.biaya > 1000000:
         st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")

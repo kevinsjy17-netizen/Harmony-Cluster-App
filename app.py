@@ -66,7 +66,7 @@ with tab_listrik:
           "Lainnya": kwh_lain,
       })
         
-      st.caption(""Durasi Pemakaian⏲📈")  
+      st.caption("Durasi Pemakaian⏲📈")  
       st.line_chart({
           "AC (HVAC)": durasi_AC,
           "Lampu": durasi_lampu,

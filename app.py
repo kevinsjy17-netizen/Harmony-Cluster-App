@@ -32,16 +32,16 @@ with tab_listrik:
           "kWh Alat Lain", min_value=0.0, max_value=2000.0, value=80.0, step=10.0
       )
 
-if st.button("Hitung Estimasi Listrik", use_container_width=True):
-  st.session_state.total_kwh = kwh_ac + kwh_lampu + kwh_lain
-  st.session_state.biaya = st.session_state.total_kwh * 1500
+        if st.button("Hitung Estimasi Listrik", use_container_width=True):
+        st.session_state.total_kwh = kwh_ac + kwh_lampu + kwh_lain
+        st.session_state.biaya = st.session_state.total_kwh * 1500
 
-  # Ditaruh tepat setelah st.session_state.biaya
-  st.bar_chart({
-      "AC (HVAC)": kwh_ac,
-      "Lampu": kwh_lampu,
-      "Lainnya": kwh_lain,
-  })
+        # Ditaruh tepat setelah st.session_state.biaya
+      st.bar_chart({
+          "AC (HVAC)": kwh_ac,
+          "Lampu": kwh_lampu,
+          "Lainnya": kwh_lain,
+      })
 
         if st.session_state.biaya > 1000000:
           st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")

@@ -43,10 +43,10 @@ with tab_listrik:
           "Lainnya": kwh_lain,
       })
 
-        if st.session_state.biaya > 1000000:
-          st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")
-        else:
-          st.success("✅ Penggunaan listrik tergolong ramah lingkungan.")
+    if st.session_state.biaya > 1000000:
+        st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")
+    else:
+        st.success("✅ Penggunaan listrik tergolong ramah lingkungan.")
         
     st.metric(
         "Estimasi Biaya Sebulan", 

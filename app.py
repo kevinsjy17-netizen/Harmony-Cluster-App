@@ -24,7 +24,7 @@ with tab_listrik:
           "kWh AC (HVAC)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0
       )
       durasi = st.number_input(
-          "Durasi AC", min_value=0.0, max_value=24, value=1,
+          "Durasi AC", min_value=0.0, max_value=24.0, value=1.0
       )
       jumlah_lampu = st.number_input(
           "Jumlah AC", min_value=0.0, max_value=30, value=1,

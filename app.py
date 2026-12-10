@@ -17,29 +17,31 @@ with tab_listrik:
       st.session_state.biaya = 0.0
         
     # Membagi input menjadi 2 kolom agar lebih rapi
-    col1, col2 = st.columns(2)
-    with col1:
-        jumlah_ac = st.number_input("Jumlah AC", 0, 10)
-        durasi_ac = st.slider("Durasi AC", 0, 24)
-    with col2:
-        jumlah_lampu = st.number_input("Jumlah Lampu", 0, 30)
-        durasi_lampu = st.slider("Durasi Lampu", 0, 24)
-        
-    daya_lain = st.number_input("Daya Perangkat Lainnya (Watt)", 0, 2000)
+    col1, col2, col3 = st.columns(3)
 
-    if st.button("Hitung Estimasi Listrik", use_container_width=True):
-        kwh_ac = (jumlah_ac * 150 * durasi_ac) * 30 / 1000
-        kwh_lampu = (jumlah_lampu * 15 * durasi_lampu) * 30 / 1000
-        kwh_lain = (daya_lain * 4) * 30 / 1000
+with col1:
+  kwh_ac = st.number_input(
+      "kWh AC (HVAC)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0
+  )
+with col2:
+  kwh_lampu = st.number_input(
+      "kWh Lampu", min_value=0.0, max_value=1000.0, value=60.0, step=5.0
+  )
+with col3:
+  kwh_lain = st.number_input(
+      "kWh Alat Lain", min_value=0.0, max_value=2000.0, value=80.0, step=10.0
+  )
 
-        st.session_state.total_kwh = kwh_ac + kwh_lampu + kwh_lain
-        st.session_state.biaya = st.session_state.total_kwh * 1500
+if st.button("Hitung Estimasi Listrik", use_container_width=True):
+  st.session_state.total_kwh = kwh_ac + kwh_lampu + kwh_lain
+  st.session_state.biaya = st.session_state.total_kwh * 1500
 
-        st.bar_chart({
-            "AC (HVAC)": kwh_ac,
-            "Lampu": kwh_lampu,
-            "Lainnya": kwh_lain,
-        })
+  # Ditaruh tepat setelah st.session_state.biaya
+  st.bar_chart({
+      "AC (HVAC)": kwh_ac,
+      "Lampu": kwh_lampu,
+      "Lainnya": kwh_lain,
+  })
 
         if st.session_state.biaya > 1000000:
           st.warning("⚠️ Awas! Tagihan listrik berpotensi bengkak.")

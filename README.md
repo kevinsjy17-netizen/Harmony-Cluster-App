@@ -19,8 +19,11 @@
  README.md dokumentasi proyek
 
 # Cara kerja
+
 Pastikan aplikasi python sudah terinstall.
+
 Panggil seluruh dependensi yang diperlukan: ''' bash
+
 pip install -r requirements.txt
 
 # Log AI

@@ -13,9 +13,13 @@
 
 # Struktur
  app.py antarnmuka aplikasi
+ 
  logic.py backend engine
+ 
  cluster_data_json database lokal yang menyimpan data ultilitas
+ 
  requirements.txt pustaka python untuk deploy streamlit, pandas, altair.
+ 
  README.md dokumentasi proyek
 
 # Cara kerja
